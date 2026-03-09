@@ -10,6 +10,6 @@ func main() {
 	config.GoogleConfig()
 	app := fiber.New()
 	app.Get("/google_login", controllers.GoogleLogin)
-	// app.Post("/google_callback", )
+	app.Get("/google_callback", controllers.GoogleCallback)
 	app.Listen(":8080")
 }
