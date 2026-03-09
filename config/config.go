@@ -15,7 +15,7 @@ type Config struct {
 
 var AppConfig Config
 
-func GoogleConfig() oauth2.Config {
+func GoogleConfig() {
 	err := godotenv.Load(".env")
 	if err != nil {
 		log.Fatalf("Some error occured %s", err)
@@ -26,11 +26,9 @@ func GoogleConfig() oauth2.Config {
 		ClientID:     os.Getenv("GOOGLE_CLIENT_ID"),
 		ClientSecret: os.Getenv("GOOGLE_CLIENT_SECRET"),
 		Scopes: []string{
-			"http://www.googleapis.com/auth/userinfo.email",
-			"http://www.googleapis.com/auth/userinfo.profile",
+			"https://www.googleapis.com/auth/userinfo.email",
+			"https://www.googleapis.com/auth/userinfo.profile",
 		},
 		Endpoint: google.Endpoint,
 	}
-
-	return AppConfig.GoogleLoginConfig
 }
